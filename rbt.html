@@ -1,0 +1,182 @@
+import React, { useState, useEffect } from 'react';
+import { Sun, Moon, BookOpen, Music, Feather, Award } from 'lucide-react';
+
+export default function TagoreWebsite() {
+  const [darkMode, setDarkMode] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const toggleTheme = () => setDarkMode(!darkMode);
+
+  return (
+    <div className={`min-h-screen transition-colors duration-500 ${
+      darkMode ? 'bg-gray-900 text-gray-100' : 'bg-amber-50 text-gray-900'
+    }`}>
+      {/* Header */}
+      <header className={`fixed top-0 w-full z-50 transition-all duration-300 ${
+        scrolled 
+          ? darkMode ? 'bg-gray-800 shadow-lg' : 'bg-white shadow-lg'
+          : 'bg-transparent'
+      }`}>
+        <nav className="container mx-auto px-6 py-4 flex justify-between items-center">
+          <h1 className="text-2xl font-bold animate-fade-in">Rabindranath Tagore</h1>
+          <button
+            onClick={toggleTheme}
+            className={`p-2 rounded-full transition-all duration-300 hover:scale-110 ${
+              darkMode ? 'bg-gray-700 hover:bg-gray-600' : 'bg-amber-200 hover:bg-amber-300'
+            }`}
+          >
+            {darkMode ? <Sun className="w-6 h-6" /> : <Moon className="w-6 h-6" />}
+          </button>
+        </nav>
+      </header>
+
+      {/* Hero Section */}
+      <section className="pt-32 pb-20 px-6">
+        <div className="container mx-auto text-center">
+          <div className="animate-slide-up">
+            <h2 className="text-3xl md:text-4xl font-bold mb-6">
+              রবীন্দ্রনাথ ঠাকুর
+            </h2>
+            <p className="text-5xl md:text-7xl mb-8 font-bold bg-gradient-to-r from-amber-600 to-orange-500 bg-clip-text text-transparent">Rabindranath Tagore</p>
+            <p className="text-xl md:text-2xl mb-4 opacity-80">
+              1861 - 1941
+            </p>
+            <p className="text-lg md:text-xl max-w-3xl mx-auto leading-relaxed italic">
+              "Where the mind is without fear and the head is held high<br/>
+              Where knowledge is free"
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section className={`py-20 px-6 ${darkMode ? 'bg-gray-800' : 'bg-white'}`}>
+        <div className="container mx-auto max-w-4xl">
+          <h3 className="text-4xl font-bold mb-8 text-center animate-fade-in">
+            The Bard of Bengal
+          </h3>
+          <p className="text-lg leading-relaxed mb-6 animate-slide-up">
+            Rabindranath Tagore was a polymath who reshaped Bengali literature and music, as well as Indian art. 
+            He became the first non-European to win the Nobel Prize in Literature in 1913 for his profoundly 
+            sensitive, fresh and beautiful verse collection "Gitanjali" (Song Offerings).
+          </p>
+          <p className="text-lg leading-relaxed animate-slide-up" style={{animationDelay: '0.2s'}}>
+            Born in Calcutta (now Kolkata) into a wealthy and culturally sophisticated family, Tagore wrote 
+            poetry, novels, essays, short stories, and plays. He composed over 2,000 songs, now known as 
+            Rabindra Sangeet, and his songs are the national anthems of both India and Bangladesh.
+          </p>
+        </div>
+      </section>
+
+      {/* Achievements Grid */}
+      <section className="py-20 px-6">
+        <div className="container mx-auto">
+          <h3 className="text-4xl font-bold mb-12 text-center">Legacy & Achievements</h3>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {[
+              { icon: Award, title: "Nobel Prize", desc: "First Asian Nobel Laureate in Literature (1913)", delay: "0s" },
+              { icon: Music, title: "Composer", desc: "Over 2,000 songs including two national anthems", delay: "0.1s" },
+              { icon: BookOpen, title: "Author", desc: "Thousands of poems, stories, and novels", delay: "0.2s" },
+              { icon: Feather, title: "Painter", desc: "Created over 2,500 paintings and drawings", delay: "0.3s" }
+            ].map((item, i) => (
+              <div
+                key={i}
+                className={`p-6 rounded-lg transition-all duration-300 hover:scale-105 hover:shadow-2xl animate-fade-in ${
+                  darkMode ? 'bg-gray-800 hover:bg-gray-700' : 'bg-white hover:bg-amber-100'
+                }`}
+                style={{animationDelay: item.delay}}
+              >
+                <item.icon className="w-12 h-12 mb-4 mx-auto text-amber-600" />
+                <h4 className="text-xl font-bold mb-2 text-center">{item.title}</h4>
+                <p className="text-center opacity-80">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Quote Section */}
+      <section className={`py-20 px-6 ${darkMode ? 'bg-gray-800' : 'bg-gradient-to-r from-amber-100 to-orange-100'}`}>
+        <div className="container mx-auto max-w-4xl text-center">
+          <blockquote className="text-2xl md:text-3xl italic leading-relaxed animate-fade-in">
+            "Let your life lightly dance on the edges of Time like dew on the tip of a leaf."
+          </blockquote>
+          <p className="mt-6 text-lg opacity-80">- Rabindranath Tagore</p>
+        </div>
+      </section>
+
+      {/* Works Section */}
+      <section className="py-20 px-6">
+        <div className="container mx-auto max-w-4xl">
+          <h3 className="text-4xl font-bold mb-12 text-center">Notable Works</h3>
+          <div className="space-y-6">
+            {[
+              { title: "Gitanjali (Song Offerings)", year: "1910", desc: "Collection of poems that won him the Nobel Prize" },
+              { title: "The Home and the World", year: "1916", desc: "Novel exploring nationalism and personal freedom" },
+              { title: "Gora", year: "1910", desc: "Novel about identity and colonialism" },
+              { title: "The Post Office", year: "1912", desc: "Beloved play about childhood and freedom" }
+            ].map((work, i) => (
+              <div
+                key={i}
+                className={`p-6 rounded-lg transition-all duration-300 hover:translate-x-2 animate-slide-up ${
+                  darkMode ? 'bg-gray-800' : 'bg-white shadow-md'
+                }`}
+                style={{animationDelay: `${i * 0.1}s`}}
+              >
+                <h4 className="text-2xl font-bold mb-2">{work.title}</h4>
+                <p className="text-sm opacity-60 mb-2">{work.year}</p>
+                <p className="opacity-80">{work.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className={`py-12 px-6 ${darkMode ? 'bg-gray-800' : 'bg-amber-900 text-white'}`}>
+        <div className="container mx-auto text-center">
+          <p className="text-lg mb-4">
+            "Where the world has not been broken up into fragments by narrow domestic walls"
+          </p>
+          <p className="opacity-80">
+            Remembering the Universal Poet | রবীন্দ্রনাথ ঠাকুর
+          </p>
+        </div>
+      </footer>
+
+      <style jsx>{`
+        @keyframes fadeIn {
+          from { opacity: 0; }
+          to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+          from {
+            opacity: 0;
+            transform: translateY(30px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        
+        .animate-fade-in {
+          animation: fadeIn 1s ease-out forwards;
+        }
+        
+        .animate-slide-up {
+          animation: slideUp 0.8s ease-out forwards;
+        }
+      `}</style>
+    </div>
+  );
+}
